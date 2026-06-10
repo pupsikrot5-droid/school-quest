@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Проект|Главная страница</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-body: #f4f1f8;
+            --glass-panel: rgba(255, 255, 255, 0.7);
+            --text-main: #1d2d50;
+            --text-sub: #5c677d;
+            --accent-main: #6c5ce7;
+            --btn-action: #ff9f43;
+            --btn-neon: rgba(255, 159, 67, 0.6);
+            --shadow-glass: rgba(108, 92, 231, 0.15);
+            --footer-bg: #1d2d50;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-body);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 159, 67, 0.05) 0%, transparent 40%);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden; /* Защита от горизонтальной прокрутки */
+        }
+
+        /*осн контент */
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+            max-width: 750px;
+            padding: 60px 0;
+            text-align: center;
+            box-sizing: border-box; /* Чтобы padding не раздувал ширину */
+        }
+
+        .glass-header {
+            background: var(--glass-panel);
+            backdrop-filter: blur(10px);
+            padding: 20px 45px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px var(--shadow-glass);
+            max-width: 100%; /* Чтобы не вылезало на малых экранах */
+            box-sizing: border-box;
+        }
+
+        .project-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 0;
+            background: linear-gradient(135deg, var(--accent-main) 0%, #341f97 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .creator-tag {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+
+        .description-panel {
+            background: var(--glass-panel);
+            backdrop-filter: blur(8px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 15px 45px var(--shadow-glass);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .inner-text {
+            background: rgba(108, 92, 231, 0.04);
+            border-radius: 15px;
+            padding: 25px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 18px 70px;
+            background-color: var(--btn-action);
+            color: white;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--btn-neon);
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .action-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px var(--btn-neon);
+        }
+
+        /* ПАНЕЛЬ ОБРАТНОЙ СВЯЗИ */
+        .feedback-footer {
+            width: 100%;
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 30px 20px; /* Добавил боковые отступы */
+            margin-top: 50px;
+            text-align: center;
+            border-top: 4px solid var(--accent-main);
+            box-sizing: border-box;
+        }
+
+        .feedback-title {
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: var(--accent-main);
+            margin-bottom: 10px;
+        }
+
+        .feedback-description {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tg-link {
+            color: white;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .tg-link:hover {
+            color: #26A5E4; /* Цвет Telegram */
+            transform: scale(1.2);
+        }
+
+        /* --- АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ --- */
+        @media (max-width: 600px) {
+            .content-wrapper {
+                padding: 30px 15px;
+            }
+            .project-title {
+                font-size: 1.8rem;
+                letter-spacing: -1px;
+            }
+            .glass-header {
+                padding: 15px 20px;
+            }
+            .creator-tag {
+                font-size: 0.9rem;
+            }
+            .description-panel {
+                padding: 20px;
+                margin: 25px 0;
+            }
+            .inner-text {
+                padding: 15px;
+                font-size: 1rem;
+                line-height: 1.5;
+                text-align: left; /* Текст квеста удобнее читать слева */
+            }
+            .action-button {
+                padding: 15px 40px;
+                font-size: 1.1rem;
+                width: 100%; /* Кнопка на всю ширину для удобства нажатия пальцем */
+            }
+            .feedback-description {
+                font-size: 0.9rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <div class="glass-header">
+            <h1 class="project-title">Квест по лицею №5</h1>
+        </div>
+
+        <div class="glass-header" style="padding: 10px 30px;">
+            <div class="creator-tag">Проект Тренькина Ильи и Логинова Максима</div>
+        </div>
+
+        <div class="description-panel">
+            <div class="inner-text">
+                Привет! Сегодня вам предстоит пройти небольшой квест по школе, в конце которого вас будет ждать приз. Для того чтобы перейти на следующий этап, нужно решать задания, а затем вводить ответ в графу с ответом — ЗАГЛАВНЫМИ БУКВАМИ (КАПСОМ) и в именительном падеже (например: «СТОЛ»). Если что-то не получается, можно получить подсказку к заданиям прямо на сайте. По другим вопросам обращайтесь к организаторам квеста или пишите в поддержку в Telegram. Чтобы получить новое задание, найдите нужный кабинет (он будет указан после того, как вы введёте верный ответ), а затем найдите и отсканируйте QR-код. После квеста можете написать нам в Telegram свои впечатления — мы будем очень рады! Удачной игры!
+            </div>
+        </div>
+
+        <a href="next_stepgr2.html" class="action-button">Начать</a>
+    </div>
+
+    <footer class="feedback-footer">
+        <div class="feedback-title">Обратная связь</div>
+        <div class="feedback-description">
+            Вопросы по квесту, сайту или написать отзыв - обращайся сюда!
+        </div>
+        
+        <a href="https://t.me/Xz_cht0_tut_napisat" class="tg-link" target="_blank">
+            <i class="fa-brands fa-telegram"></i>
+        </a>
+    </footer>
+
+</body>
+</html>

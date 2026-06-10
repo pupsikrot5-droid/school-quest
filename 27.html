@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+        :root {
+            --bg-body: #f4f1f8;
+            --glass-panel: rgba(255, 255, 255, 0.8);
+            --accent-main: #6c5ce7;
+            --btn-action: #ff9f43;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --text-main: #1d2d50;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-body);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+        }
+
+        .container {
+            flex: 1;
+            width: 90%;
+            max-width: 700px;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* Заголовки */
+        .level-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 5px; color: var(--accent-main); }
+        .level-subtitle { font-size: 1.1rem; font-weight: 700; opacity: 0.7; margin-bottom: 30px; }
+
+        /* Блок контента (Текст + Картинка) */
+        .content-card {
+            background: var(--glass-panel);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.1);
+            margin-bottom: 30px;
+            border: 1px solid white;
+        }
+
+        .quest-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Поле ввода */
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .answer-input:focus { border-color: var(--accent-main); }
+
+        /* Кнопки */
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .btn-check { background: var(--btn-action); color: white; box-shadow: 0 4px 15px rgba(255, 159, 67, 0.4); }
+        .btn-check:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        .btn-hint { background: transparent; border: 2px solid var(--accent-main); color: var(--accent-main); font-size: 0.8rem; }
+        .btn-hint:hover { background: var(--accent-main); color: white; }
+
+        /* Сообщения системы */
+        #result-message {
+            margin-top: 20px;
+            font-weight: 700;
+            min-height: 24px;
+        }
+
+        .hint-text {
+            display: none; /* Скрыта по умолчанию */
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--text-main);
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-main);
+        }
+
+        /* Футер как на первой странице */
+        .feedback-footer {
+            width: 100%;
+            background: #1d2d50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1 class="level-title">ПРИМЕР</h1>
+        <div class="level-subtitle"></div>
+
+        <div class="content-card">
+            <img src="Снимок экрана 2026-05-03 181030.png" alt="Quest Image" class="quest-image">
+            
+            <div class="quest-text">
+                Найди значение выражения
+            </div>
+        </div>
+
+        <input type="text" id="user-answer" class="answer-input" placeholder="Введите ваш ответ...">
+        
+        <div>
+            <button class="btn btn-check" onclick="checkAnswer()">Проверить</button>
+        </div>
+
+        <div id="result-message"></div>
+
+        <button class="btn btn-hint" onclick="showHint()">Нужна подсказка?</button>
+        <div id="hint-box" class="hint-text">
+            1.	Соблюдай иерархию: Сначала разберись с тем, что внутри маленьких скобок, за-тем переходи к большим.
+2.	Порядок действий: Внутри каждой группы скобок сначала выполняй умножение и деление, а только потом — сложение и вычитание.
+3.	Финальный шаг: Когда вычислишь значения всех трех больших блоков, просто сложи первые два и вычти из них третий.
+
+        </div>
+    </div>
+
+    <footer class="feedback-footer">
+        <a href="https://t.me/Xz_cht0_tut_napisat" style="color:white; font-size: 1.5rem;" target="_blank">
+            <i class="fa-brands fa-telegram"></i>
+        </a>
+    </footer>
+
+    <script>
+        function checkAnswer() {
+            const val = document.getElementById('user-answer').value.trim().toUpperCase();
+            const result = document.getElementById('result-message');
+            
+            // ЗАМЕНИ 'ОТВЕТ' НА СВОЕ СЛОВО
+            const correctAnswer = "116";
+
+            if (val === correctAnswer) {
+                result.innerHTML = " Верно!Найди кабинет математики  на 2 этаже";
+                result.style.color = "var(--success)";
+            } else if (val === "") {
+                result.innerHTML = "Сначала введите что-нибудь...";
+                result.style.color = "var(--text-main)";
+            } else {
+                result.innerHTML = "Неправильно, попробуй еще";
+                result.style.color = "var(--error)";
+            }
+        }
+
+        function showHint() {
+            const hint = document.getElementById('hint-box');
+            hint.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
